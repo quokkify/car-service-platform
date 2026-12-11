@@ -2,7 +2,7 @@ name: PR Pipeline
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
 
 # Same PR = one group. Do not cancel in-progress runs: canceling mid-run drops some job artifacts;
 # merged Allure would miss suites from jobs that had not finished uploading (misleading report).
