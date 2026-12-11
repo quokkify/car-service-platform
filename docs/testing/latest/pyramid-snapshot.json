@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-20T08:01:22.675Z",
+  "generatedAt": "2026-12-11T18:52:45.391Z",
   "source": {
-    "workflowRunId": "35498200013",
-    "headSha": "89b3bab2dcbb20f9c3b9760c4e4f4c095ad7218c"
+    "workflowRunId": "48850536796",
+    "headSha": "3381c5723e14ee5d0913f119ef1e4356f15d73d2"
   },
   "pyramidLayerTotals": {
-    "unit": 249,
-    "api": 187,
+    "unit": 270,
+    "api": 207,
     "ui_e2e": 117
   },
-  "pyramidTotal": 553,
+  "pyramidTotal": 594,
   "otherEpicTotal": 0,
-  "allureGrandTotal": 553,
+  "allureGrandTotal": 594,
   "shares": {
-    "unit": 0.45027124773960214,
-    "api": 0.33815551537070526,
-    "ui_e2e": 0.2115732368896926
+    "unit": 0.45454545454545453,
+    "api": 0.3484848484848485,
+    "ui_e2e": 0.19696969696969696
   },
   "advisory": {
     "unitShareMin": 0.45,
