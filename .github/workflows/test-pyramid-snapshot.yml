@@ -3,7 +3,7 @@ name: Test Pyramid Snapshot Refresh
 on:
   workflow_dispatch:
   schedule:
-    # Keep generated test pyramid docs in main fresh without mutating PR branches.
+    # Keep generated test pyramid docs in dev fresh without mutating PR branches.
     - cron: "0 3 * * *"
 
 concurrency:
@@ -32,10 +32,10 @@ jobs:
       DJANGO_SETTINGS_MODULE: config.settings_test
 
     steps:
-      - name: Checkout main
+      - name: Checkout dev
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
         with:
-          ref: main
+          ref: dev
           persist-credentials: false
 
       - id: checked_out_revision
@@ -205,7 +205,7 @@ jobs:
           ALLURE_MERGED_CI_ENV: ${{ github.workspace }}/artifacts/_merged_ci_env.properties
           REPO_ROOT: ${{ github.workspace }}
           GITHUB_SHA: ${{ steps.checked_out_revision.outputs.sha }}
-          GITHUB_REF_NAME: main
+          GITHUB_REF_NAME: dev
           ALLURE_GITHUB_WORKFLOW: ${{ github.workflow }}
           ALLURE_SOURCE_RUN_ID: ${{ github.run_id }}
         run: bash scripts/ci/write-allure-environment.sh
@@ -269,7 +269,7 @@ jobs:
 
           body_file="$(mktemp)"
           cat > "$body_file" <<'BODY'
-          Automated refresh of the generated test pyramid snapshot from the latest successful scheduled/manual run on `main`.
+          Automated refresh of the generated test pyramid snapshot from the latest successful scheduled/manual run on `dev`.
 
           This PR is intentionally separate from feature/fix PRs so reporting never mutates PR branches or masks a failed PR Pipeline status.
           BODY
@@ -291,7 +291,7 @@ jobs:
           else
             gh pr create \
               --repo "$GITHUB_REPOSITORY" \
-              --base main \
+              --base dev \
               --head "$SNAPSHOT_BRANCH" \
               --title "chore(ci): refresh test pyramid snapshot" \
               --body-file "$body_file"

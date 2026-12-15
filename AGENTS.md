@@ -56,7 +56,7 @@
 
 ## GitHub PR / MR Naming Convention
 
-This repository uses Release Please, so every agent-created Pull Request / Merge Request title must be a valid Conventional Commit. GitHub squash merges use the PR title as the default squash commit title, and Release Please only creates release PRs from user-facing conventional commits.
+Releases are cut from `dev` by the `Release` workflow, which reads merged pull request titles, so every agent-created Pull Request / Merge Request title must be a valid Conventional Commit. Pull requests target `dev`; GitHub squash merges use the PR title as the default squash commit title, and only user-facing conventional types produce a release.
 
 Required format:
 

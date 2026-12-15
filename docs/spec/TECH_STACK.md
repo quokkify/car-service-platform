@@ -57,7 +57,7 @@ Technical baseline for `car-service-platform`.
 - PR Pipeline: Datafaker checks, frontend build/Vitest, focused client portal status suite, backend migrations/pytest, Playwright App/Admin E2E, CodeQL.
 - Test Report workflow: collects artifacts, merges Allure/JUnit, publishes per-PR report, mirrors source pipeline conclusion.
 - Test Pyramid Snapshot workflow: scheduled/manual rolling PR for latest test-pyramid docs and advisory gates.
-- Release Please: tags/releases only; PR titles must be Conventional Commit compatible.
+- Release workflow: work lands on `dev`; a release branch is merged into `main`, tagged and released, then merged back into `dev`. PR titles must be Conventional Commit compatible.
 - Renovate: npm, Python, Gradle, Docker, GitHub Actions and custom regex managers.
 
 ## 2) Architecture Shape
