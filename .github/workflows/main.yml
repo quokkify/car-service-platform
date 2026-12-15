@@ -8,7 +8,7 @@ on:
       - "docs/**"
       - "LICENSE"
 
-# Same ref = same group → new push to main cancels an in-progress run (sha-based groups never cancel).
+# Same ref = same group → new push to the same branch cancels an in-progress run (sha-based groups never cancel).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
