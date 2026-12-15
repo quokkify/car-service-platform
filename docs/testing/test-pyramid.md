@@ -59,7 +59,7 @@ So the HTML report widgets and the exported `latest/` snapshot / quality gates (
 
 1. **Growth**: when adding coverage, prefer **unit → integration (pytest `epic: api`) → E2E** in that order unless the risk is explicitly UI-only (accessibility, layout, cross-page flows).
 2. **Ratios are advisory**, not hard gates: teams and products differ. We document **soft targets** below so planning and reviews have a shared vocabulary; CI does not fail PRs solely on pyramid shape.
-3. **Source of truth for counts**: merged Allure `*-result.json` from successful runs on `main`. PRs expose the current run as artifacts/Pages/comment only; the latest accepted `main` snapshot is updated under `docs/testing/latest/` by the scheduled/manual **Test Pyramid Snapshot Refresh** workflow through a separate rolling PR.
+3. **Source of truth for counts**: merged Allure `*-result.json` from successful runs on `dev`. PRs expose the current run as artifacts/Pages/comment only; the latest accepted `dev` snapshot is updated under `docs/testing/latest/` by the scheduled/manual **Test Pyramid Snapshot Refresh** workflow through a separate rolling PR.
 
 ## Soft targets (planning, not CI gates)
 
@@ -119,10 +119,10 @@ node "$ALLURE_CI" pyramid-check \
   --json docs/testing/latest/pyramid-quality-gates.json
 ```
 
-## FAQ — generated snapshot on `main` looks stale
+## FAQ — generated snapshot on `dev` looks stale
 
 1. PR reporting is intentionally read-only for PR branches: **Test Report** publishes the trusted Allure artifact and PR comment, but keeps GitHub Pages publication disabled for this repository; it does **not** commit generated docs back to the PR head.
-2. `main` snapshots are refreshed by **Test Pyramid Snapshot Refresh** (`schedule` + `workflow_dispatch`). It runs the test suite on `main`, regenerates `docs/testing/latest/pyramid-snapshot.md`, `docs/testing/latest/pyramid-snapshot.json`, and `docs/testing/latest/pyramid-quality-gates.json`, then opens/updates the rolling `chore/test-pyramid-snapshot` PR only when those files changed. The root README intentionally stays a stable navigation page and only links to the accepted latest snapshot.
+2. `dev` snapshots are refreshed by **Test Pyramid Snapshot Refresh** (`schedule` + `workflow_dispatch`). It runs the test suite on `dev`, regenerates `docs/testing/latest/pyramid-snapshot.md`, `docs/testing/latest/pyramid-snapshot.json`, and `docs/testing/latest/pyramid-quality-gates.json`, then opens/updates the rolling `chore/test-pyramid-snapshot` PR only when those files changed. The root README intentionally stays a stable navigation page and only links to the accepted latest snapshot.
 3. **Fix now:** run **Test Pyramid Snapshot Refresh** manually from GitHub Actions, or refresh locally from merged `allure-results` using the command above and open a small PR.
 
 ## Related docs
